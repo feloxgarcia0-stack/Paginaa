@@ -3,34 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visor de Código Web</title>
+    <title>Visualizador de Código</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
-        <!-- Pestañas para cambiar entre editores en móvil -->
-        <div class="tabs">
-            <button class="tab-link active" onclick="openEditor('html')">HTML</button>
-            <button class="tab-link" onclick="openEditor('css')">CSS</button>
-            <button class="tab-link" onclick="openEditor('js')">JS</button>
+    <main id="editor-view">
+        <header>
+            <h1>Visualizador de Código</h1>
+        </header>
+
+        <nav class="editor-tabs">
+            <button id="html-tab" class="tab-button active" data-editor="html-code">HTML</button>
+            <button id="css-tab" class="tab-button" data-editor="css-code">CSS</button>
+            <button id="js-tab" class="tab-button" data-editor="js-code">JavaScript</button>
+        </nav>
+
+        <div class="editor-container">
+            <textarea id="html-code" class="code-area active" placeholder="Escribe tu código HTML aquí..."></textarea>
+            <textarea id="css-code" class="code-area" placeholder="Escribe tu código CSS aquí..."></textarea>
+            <textarea id="js-code" class="code-area" placeholder="Escribe tu código JavaScript aquí..."></textarea>
         </div>
 
-        <div class="editor-area">
-            <div id="html" class="editor active">
-                <textarea id="html-code" placeholder="Escribe tu código HTML aquí..."></textarea>
-            </div>
-            <div id="css" class="editor">
-                <textarea id="css-code" placeholder="Escribe tu código CSS aquí..."></textarea>
-            </div>
-            <div id="js" class="editor">
-                <textarea id="js-code" placeholder="Escribe tu código JavaScript aquí..."></textarea>
-            </div>
-        </div>
+        <button id="preview-button">Previsualizar</button>
+    </main>
 
-        <div class="preview-area">
-            <iframe id="preview-frame" title="Vista Previa"></iframe>
-        </div>
+    <!-- Ventana de previsualización a pantalla completa (inicialmente oculta) -->
+    <div id="preview-overlay" class="hidden">
+        <button id="close-preview-button">&times;</button>
+        <iframe id="preview-frame"></iframe>
     </div>
 
     <script src="script.js"></script>
