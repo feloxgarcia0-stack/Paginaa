@@ -1,23 +1,45 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Obtener referencias a los elementos del DOM
+    // Referencias a los elementos del DOM
     const htmlCode = document.getElementById('html-code');
     const cssCode = document.getElementById('css-code');
     const jsCode = document.getElementById('js-code');
+    
+    const previewButton = document.getElementById('preview-button');
+    const closePreviewButton = document.getElementById('close-preview-button');
+    const previewOverlay = document.getElementById('preview-overlay');
     const previewFrame = document.getElementById('preview-frame');
 
-    /**
-     * Función para actualizar la vista previa en el iframe.
-     * Construye un documento HTML completo con el código de los textareas.
-     */
-    function updatePreview() {
-        // Obtenemos una referencia al documento dentro del iframe
-        const previewDoc = previewFrame.contentWindow.document;
+    const editorTabs = document.querySelector('.editor-tabs');
+    const codeAreas = document.querySelectorAll('.code-area');
+    const tabButtons = document.querySelectorAll('.tab-button');
 
-        // Escribimos el contenido en el iframe
-        previewDoc.open();
-        previewDoc.write(`
+    // --- Lógica para cambiar entre pestañas (HTML, CSS, JS) ---
+    editorTabs.addEventListener('click', (e) => {
+        if (e.target.tagName === 'BUTTON') {
+            const targetEditorId = e.target.dataset.editor;
+
+            // Actualizar el botón activo
+            tabButtons.forEach(button => button.classList.remove('active'));
+            e.target.classList.add('active');
+
+            // Actualizar el área de código activa
+            codeAreas.forEach(area => {
+                if (area.id === targetEditorId) {
+                    area.classList.add('active');
+                } else {
+                    area.classList.remove('active');
+                }
+            });
+        }
+    });
+
+    // --- Lógica para la Previsualización ---
+
+    // Función que actualiza el contenido del iframe
+    function updatePreview() {
+        const fullHtml = `
             <!DOCTYPE html>
-            <html>
+            <html lang="es">
             <head>
                 <style>${cssCode.value}</style>
             </head>
@@ -26,40 +48,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 <script>${jsCode.value}<\/script>
             </body>
             </html>
-        `);
-        previewDoc.close();
+        `;
+        // Usar srcdoc es más seguro y eficiente que document.write
+        previewFrame.srcdoc = fullHtml;
     }
 
-    // Añadimos un "escuchador" a cada textarea.
-    // Cada vez que el usuario escribe ('input'), se llama a updatePreview.
-    htmlCode.addEventListener('input', updatePreview);
-    cssCode.addEventListener('input', updatePreview);
-    jsCode.addEventListener('input', updatePreview);
+    // Mostrar la previsualización al hacer clic en el botón
+    previewButton.addEventListener('click', () => {
+        updatePreview();
+        previewOverlay.classList.remove('hidden');
+    });
 
-    // Llamamos a la función una vez al cargar la página para inicializar la vista previa.
-    updatePreview();
+    // Ocultar la previsualización al hacer clic en la 'X'
+    closePreviewButton.addEventListener('click', () => {
+        previewOverlay.classList.add('hidden');
+    });
 });
-
-/**
- * Función para cambiar entre las pestañas de los editores (HTML, CSS, JS).
- * Esto es principalmente para la vista en móvil.
- * @param {string} editorName - El nombre del editor a mostrar ('html', 'css', 'js').
- */
-function openEditor(editorName) {
-    const editors = document.querySelectorAll('.editor');
-    const tabLinks = document.querySelectorAll('.tab-link');
-
-    // Ocultar todos los editores
-    editors.forEach(editor => {
-        editor.classList.remove('active');
-    });
-
-    // Quitar la clase 'active' de todas las pestañas
-    tabLinks.forEach(tab => {
-        tab.classList.remove('active');
-    });
-
-    // Mostrar el editor seleccionado y marcar su pestaña como activa
-    document.getElementById(editorName).classList.add('active');
-    event.currentTarget.classList.add('active');
-}
