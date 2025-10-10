@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visor de Código Web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Pestañas para cambiar entre editores en móvil -->
+        <div class="tabs">
+            <button class="tab-link active" onclick="openEditor('html')">HTML</button>
+            <button class="tab-link" onclick="openEditor('css')">CSS</button>
+            <button class="tab-link" onclick="openEditor('js')">JS</button>
+        </div>
+
+        <div class="editor-area">
+            <div id="html" class="editor active">
+                <textarea id="html-code" placeholder="Escribe tu código HTML aquí..."></textarea>
+            </div>
+            <div id="css" class="editor">
+                <textarea id="css-code" placeholder="Escribe tu código CSS aquí..."></textarea>
+            </div>
+            <div id="js" class="editor">
+                <textarea id="js-code" placeholder="Escribe tu código JavaScript aquí..."></textarea>
+            </div>
+        </div>
+
+        <div class="preview-area">
+            <iframe id="preview-frame" title="Vista Previa"></iframe>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
